@@ -207,9 +207,15 @@ html,body,.app-shell{background:#fff}
   column-gap:10px;
 }
 .home-overview-top,.home-overview-date,.home-journey-countdown { grid-column:1; }
-.home-calendar-toggle {
+.home-overview-actions {
   grid-area:1 / 2 / span 2;
   align-self:start;
+  display:grid;
+  justify-items:end;
+  gap:6px;
+}
+.home-overview-actions .home-local-clock { padding:0; }
+.home-calendar-toggle {
   display:grid;
   justify-items:center;
   gap:3px;
@@ -379,5 +385,3 @@ html,body,.app-shell{background:#fff}
 /* Button labels use the same capitalization throughout Wondercase. */
 button,a.button,[role="button"],.meal-admin summary,.meal-export-links a,.meal-summary-email{text-transform:capitalize}
 .director-photo-placeholder{display:block;width:86px;height:104px;border-radius:12px;background:#e5e8de}
-
-@media(max-width:390px){.home-day-overview .home-local-clock time{font-size:15px}}

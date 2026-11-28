@@ -445,13 +445,15 @@ function CurrentTripDay({ date, now, onPrevious, onNext, onSelect, children }: {
     <div className={`home-day-overview${beforeTrip ? ' before-trip' : ''}`}>
       <div className="home-overview-top">
         <div className="home-day-switch"><button type="button" aria-label="Previous Home day" disabled={date === days[0].date} onClick={onPrevious}>‹</button><span className="journey-day-number">Day {tauck(date)}</span><button type="button" aria-label="Next Home day" disabled={date === days[days.length-1].date} onClick={onNext}>›</button></div>
-        <div className="home-local-clock">{now&&<time>{now.toLocaleTimeString('en-US',{timeZone:'Asia/Bangkok',hour:'numeric',minute:'2-digit'})}</time>}</div>
       </div>
       <div className="home-overview-date"><h2>{longTripDate(date)}</h2><p>{day.region}</p></div>
-      <button type="button" className="home-calendar-toggle" aria-expanded={calendarOpen} aria-controls="home-trip-calendar" onClick={()=>setCalendarOpen(open=>!open)}>
-        <BrandIcon name="calendar"/>
-        <span>View journey</span>
-      </button>
+      <div className="home-overview-actions">
+        <div className="home-local-clock">{now&&<time>{now.toLocaleTimeString('en-US',{timeZone:'Asia/Bangkok',hour:'numeric',minute:'2-digit'})}</time>}</div>
+        <button type="button" className="home-calendar-toggle" aria-expanded={calendarOpen} aria-controls="home-trip-calendar" onClick={()=>setCalendarOpen(open=>!open)}>
+          <BrandIcon name="calendar"/>
+          <span>View journey</span>
+        </button>
+      </div>
       <svg className="home-destination-outline" viewBox="0 0 320 110" fill="none" stroke="currentColor" strokeWidth="1" aria-hidden="true"><path d="M0 95 70 20 125 83 172 34 245 96M142 95l62-62 85 62M0 100h320M250 95V44m-20 22 20-22 20 22m-36 0h32m-42 16 26-24 26 24m-50 0h48"/></svg>
       {statusDetail && <p className="home-journey-countdown">{statusDetail}</p>}
     </div>
