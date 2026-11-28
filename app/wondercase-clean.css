@@ -201,10 +201,31 @@ html,body,.app-shell{background:#fff}
 .home-calendar { padding-bottom: 0; }
 .home-day-list > h2 { margin: 0 0 18px; font-size: 22px; font-weight: 500; }
 
-.home-date-row { display:flex; align-items:center; justify-content:space-between; gap:12px; }
-.home-date-row h2 { flex:1; min-width:0; }
-.home-calendar-toggle { display:grid; place-items:center; flex-shrink:0; width:44px; height:44px; margin:0; padding:7px; border:0; background:transparent; color:var(--brand-green); cursor:pointer; }
-.home-calendar-toggle .brand-icon { width:30px; height:30px; }
+.home-day-overview {
+  display:grid;
+  grid-template-columns:minmax(0,1fr) auto;
+  column-gap:10px;
+}
+.home-overview-top,.home-overview-date,.home-journey-countdown { grid-column:1; }
+.home-calendar-toggle {
+  grid-area:1 / 2 / span 2;
+  align-self:start;
+  display:grid;
+  justify-items:center;
+  gap:3px;
+  min-width:68px;
+  min-height:64px;
+  padding:5px 6px;
+  border:1px solid var(--line);
+  border-radius:10px;
+  background:var(--brand-ivory);
+  color:var(--brand-green);
+  cursor:pointer;
+}
+.home-calendar-toggle .brand-icon { width:40px; height:40px; }
+.home-calendar-toggle span { font:700 9px/1.2 var(--font-heading); white-space:nowrap; }
+.home-calendar-toggle:hover,.home-calendar-toggle[aria-expanded="true"] { background:#eee9d9; }
+.home-day-overview .home-journey-countdown { grid-column:1 / -1; }
 .home-calendar-toggle:focus-visible { outline:2px solid var(--brand-gold); outline-offset:3px; }
 #home-trip-calendar .journey-calendar { margin:0; border:0; border-top:1px solid var(--line); }
 #home-trip-calendar .calendar-top h3 { margin:0; font-size:18px; font-weight:500; }
@@ -308,9 +329,7 @@ html,body,.app-shell{background:#fff}
 .home-schedule-card .home-local-clock time{font:400 21px/1.3 var(--font-heading)}
 .home-schedule-card .home-local-clock small{font:400 10px/1.4 var(--font-heading);max-width:170px}
 .home-schedule-card .home-overview-date{padding:4px 0 24px;border:0}
-.home-schedule-card .home-date-row{display:flex;align-items:center;justify-content:space-between;gap:6px}
-.home-schedule-card .home-date-row h2{font:400 clamp(16px,4.3vw,23px)/1.35 var(--font-heading);margin:0;letter-spacing:-.4px}
-.home-schedule-card .home-calendar-toggle{width:36px;min-width:36px;height:36px;padding:5px;border:0;background:transparent;box-shadow:none}
+.home-schedule-card .home-overview-date h2{font:400 clamp(16px,4.3vw,23px)/1.35 var(--font-heading);margin:0;letter-spacing:-.4px}
 .home-schedule-card .home-overview-date p{font:400 12px/1.5 var(--font-heading);margin:4px 0 0}
 .home-schedule-card .home-destination-outline{right:-16px;bottom:20px;width:64%;height:100px;opacity:.15}
 .home-schedule-card .home-journey-countdown{border:0;padding:0 0 10px!important;font-size:12px!important}
@@ -360,3 +379,5 @@ html,body,.app-shell{background:#fff}
 /* Button labels use the same capitalization throughout Wondercase. */
 button,a.button,[role="button"],.meal-admin summary,.meal-export-links a,.meal-summary-email{text-transform:capitalize}
 .director-photo-placeholder{display:block;width:86px;height:104px;border-radius:12px;background:#e5e8de}
+
+@media(max-width:390px){.home-day-overview .home-local-clock time{font-size:15px}}
