@@ -222,15 +222,17 @@ html,body,.app-shell{background:#fff}
   min-width:68px;
   min-height:64px;
   padding:5px 6px;
-  border:1px solid var(--line);
+  border:1px solid #82958a;
   border-radius:10px;
-  background:var(--brand-ivory);
+  background:#fff;
+  box-shadow:0 2px 5px rgb(41 70 55 / 18%);
   color:var(--brand-green);
   cursor:pointer;
 }
 .home-calendar-toggle .brand-icon { width:40px; height:40px; }
 .home-calendar-toggle span { font:700 9px/1.2 var(--font-heading); white-space:nowrap; }
-.home-calendar-toggle:hover,.home-calendar-toggle[aria-expanded="true"] { background:#eee9d9; }
+.home-calendar-toggle:hover,.home-calendar-toggle[aria-expanded="true"] { background:#f0f5f1; }
+.home-calendar-toggle:active { box-shadow:inset 0 1px 3px rgb(41 70 55 / 20%); }
 .home-day-overview .home-journey-countdown { grid-column:1 / -1; }
 .home-calendar-toggle:focus-visible { outline:2px solid var(--brand-gold); outline-offset:3px; }
 #home-trip-calendar .journey-calendar { margin:0; border:0; border-top:1px solid var(--line); }
