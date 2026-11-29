@@ -449,9 +449,8 @@ function CurrentTripDay({ date, now, onPrevious, onNext, onSelect, children }: {
       <div className="home-overview-date"><h2>{longTripDate(date)}</h2><p>{day.region}</p></div>
       <div className="home-overview-actions">
         <div className="home-local-clock">{now&&<time>{now.toLocaleTimeString('en-US',{timeZone:'Asia/Bangkok',hour:'numeric',minute:'2-digit'})}</time>}</div>
-        <button type="button" className="home-calendar-toggle" aria-expanded={calendarOpen} aria-controls="home-trip-calendar" onClick={()=>setCalendarOpen(open=>!open)}>
+        <button type="button" className="home-calendar-toggle" aria-label="View journey" aria-expanded={calendarOpen} aria-controls="home-trip-calendar" onClick={()=>setCalendarOpen(open=>!open)}>
           <BrandIcon name="calendar"/>
-          <span>View journey</span>
         </button>
       </div>
       <svg className="home-destination-outline" viewBox="0 0 320 110" fill="none" stroke="currentColor" strokeWidth="1" aria-hidden="true"><path d="M0 95 70 20 125 83 172 34 245 96M142 95l62-62 85 62M0 100h320M250 95V44m-20 22 20-22 20 22m-36 0h32m-42 16 26-24 26 24m-50 0h48"/></svg>

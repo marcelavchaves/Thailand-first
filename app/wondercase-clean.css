@@ -217,10 +217,9 @@ html,body,.app-shell{background:#fff}
 .home-overview-actions .home-local-clock { padding:0; }
 .home-calendar-toggle {
   display:grid;
-  justify-items:center;
-  gap:3px;
+  place-items:center;
   min-width:68px;
-  min-height:64px;
+  min-height:56px;
   padding:5px 6px;
   border:1px solid #82958a;
   border-radius:10px;
@@ -230,7 +229,6 @@ html,body,.app-shell{background:#fff}
   cursor:pointer;
 }
 .home-calendar-toggle .brand-icon { width:40px; height:40px; }
-.home-calendar-toggle span { font:700 9px/1.2 var(--font-heading); white-space:nowrap; }
 .home-calendar-toggle:hover,.home-calendar-toggle[aria-expanded="true"] { background:#f0f5f1; }
 .home-calendar-toggle:active { box-shadow:inset 0 1px 3px rgb(41 70 55 / 20%); }
 .home-day-overview .home-journey-countdown { grid-column:1 / -1; }
@@ -332,7 +330,7 @@ html,body,.app-shell{background:#fff}
 .home-schedule-card .home-overview-top{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
 .home-schedule-card .home-day-switch{gap:8px;padding-top:2px}
 .home-schedule-card .home-day-switch button{width:28px;min-height:36px;padding:0;border:0;background:transparent;border-radius:0;font-size:28px}
-.home-schedule-card .journey-day-number{border:0;background:transparent;padding:0;font:400 12px/1.5 var(--font-heading);letter-spacing:1px;text-transform:uppercase;color:#8d7c50}
+.home-schedule-card .journey-day-number{border:0;background:transparent;padding:0;font:600 18px/1.4 var(--font-heading);letter-spacing:1px;text-transform:uppercase;color:#8d7c50}
 .home-schedule-card .home-local-clock{padding:0;gap:7px}
 .home-schedule-card .home-local-clock time{font:400 21px/1.3 var(--font-heading)}
 .home-schedule-card .home-local-clock small{font:400 10px/1.4 var(--font-heading);max-width:170px}
